@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Levels of Automation for data sources | Chase London</title>
+<meta name="description" content="A 0–5 scale for data sources, graded by how much a person still has to do. Grade your own sources and see the next step for each, or download the one-page guide.">
+<meta property="og:title" content="Levels of Automation for data sources">
+<meta property="og:description" content="A 0–5 scale graded by how much a person still has to do. Grade your own sources, or download the one-page guide.">
+<meta property="og:url" content="https://chasealondon.com/levels/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://chasealondon.com/assets/og-levels.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://chasealondon.com/levels/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231A56C4'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3ECL%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101418" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo";src:url(../assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(../assets/fonts/source-serif-4.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{
+  --bg:#FFFFFF; --surface:#F5F7F9; --surface-2:#E7EBF0; --ink:#16202A; --muted:#55606B; --line:#D3D9E0;
+  --accent:#1A56C4; --accent-soft:#E3ECFB; --heat:#AF3A10; --heat-soft:#FBE6DC;
+  --l0:#D96A22; --l1:#C98A2E; --l2:#A39335; --l3:#4E8B63; --l4:#1D7C8E; --l5:#0E6A87;
+  --ui:"Archivo","Helvetica Neue",Arial,sans-serif; --prose:"Source Serif 4",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:dark;
+    --bg:#101418; --surface:#171D23; --surface-2:#1F2730; --ink:#E6EAEE; --muted:#98A4AF; --line:#2B3540;
+    --accent:#7FAEF5; --accent-soft:#1B2C47; --heat:#F0834F; --heat-soft:#3A2318;
+    --l3:#6CC08A; --l4:#4FB3C4; --l5:#5AA9C9; --l2:#C9B955; --l1:#E0A94A; --l0:#F0834F;}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--prose);padding-inline:20px}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--ui);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,54px);font-weight:750;letter-spacing:-.022em}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:700;letter-spacing:-.015em}
+h3{font-size:18px;font-weight:650}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+button,input{font:inherit;font-family:var(--ui);color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:4px;font-family:var(--ui);font-weight:600}
+.skip:focus{top:10px}
+main:focus{outline:none}
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-inline:-20px;padding:14px 20px;font-family:var(--ui)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:750;font-size:18px;color:var(--ink);text-decoration:none}
+.back{font-size:14.5px;font-weight:500;color:var(--muted);text-decoration:none;padding:4px 0}
+.back:hover{color:var(--ink)}
+section{padding-block:64px;border-bottom:1px solid var(--line);scroll-margin-top:52px}
+.top{padding-block:56px 48px}
+.top p{font-size:20px;line-height:1.55;max-width:58ch;margin-top:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;border-radius:6px;padding:10px 16px;font-family:var(--ui);font-weight:600;font-size:15px;line-height:1.4;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.intro{color:var(--muted);max-width:66ch;margin-top:12px}
+
+/* the ladder: one row per level, one cell per step */
+.ladder{margin-top:32px;font-family:var(--ui);display:grid}
+.rung{display:grid;grid-template-columns:54px minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.rung.head{border-top:0;padding:0 0 8px;font-size:13px;font-weight:650;color:var(--muted)}
+.num{font-size:44px;font-weight:800;line-height:1;color:var(--lc)}
+.rung h3{font-size:19px}
+.rung p{font-size:15px;line-height:1.5;color:var(--muted);margin-top:4px;max-width:52ch}
+.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.cell{border-radius:4px;padding:12px 6px;text-align:center;font-size:13.5px;font-weight:600;line-height:1.25;display:grid;place-items:center;min-height:52px}
+.head .cell{padding:0;min-height:0;font-size:13px;font-weight:650}
+.cell small{display:none;font-size:11.5px;font-weight:500}
+.cell.by{background:var(--heat-soft);color:var(--heat)}
+.cell.auto{background:var(--accent-soft);color:var(--accent)}
+.cell.exc{background:linear-gradient(115deg,var(--heat-soft) 30%,var(--accent-soft) 30%);color:var(--ink)}
+@media (max-width:820px){
+  .rung.head{display:none}
+  .rung{grid-template-columns:42px minmax(0,1fr);gap:10px 12px;align-items:start}
+  .num{font-size:36px}
+  .cells{grid-column:1/-1}
+  .cell{font-size:12.5px;padding:8px 2px;align-content:center;gap:2px}
+  .cell small{display:block}
+}
+
+/* grader */
+.grader{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;margin-top:32px;align-items:start;font-family:var(--ui)}
+.name{display:grid;gap:6px;font-size:15px;font-weight:650}
+.name input{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:5px;padding:10px 12px;font-size:16px;font-weight:400}
+fieldset{border:0;margin:22px 0 0;padding:0;min-width:0}
+legend{padding:0;font-size:16px;font-weight:650}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.opt{position:relative;border:1px solid var(--line);background:var(--surface);border-radius:5px;padding:9px 12px;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.opt.limit{border-color:var(--heat);background:var(--heat-soft)}
+.result{position:sticky;top:84px;border-left:5px solid var(--lc);padding:4px 0 4px 22px;display:grid;gap:10px}
+.lvl{font-size:46px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.lvl span{display:block;font-size:20px;font-weight:650;letter-spacing:0;margin-top:8px}
+.result p{font-size:15.5px;line-height:1.5;color:var(--muted)}
+.next b{display:block;font-size:15.5px}
+.next ul{margin:4px 0 0;padding-left:20px;font-size:15.5px;line-height:1.5}
+.result .btn{justify-self:start;margin-top:6px}
+.list{margin-top:48px;font-family:var(--ui)}
+.list-top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.list-acts{display:flex;flex-wrap:wrap;gap:8px}
+.list-acts .btn{font-size:14px;padding:7px 12px}
+.empty{margin-top:14px;padding:18px 0;border-block:1px solid var(--line);color:var(--muted);font-size:15.5px}
+.src{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1.5fr) auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rows{border-top:1px solid var(--line);margin-top:14px}
+.src b{font-weight:650;overflow-wrap:anywhere}
+.src .lv{font-weight:650;border-left:4px solid var(--lc);padding-left:10px}
+.src .to{color:var(--muted);font-size:14.5px;line-height:1.45}
+.del{border:0;background:none;color:var(--muted);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0}
+.note{margin-top:14px;font-size:14px;color:var(--muted);font-family:var(--ui)}
+@media (max-width:820px){.grader{grid-template-columns:1fr;gap:28px}.result{position:static}.src{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.src .to{grid-column:1/-1}.src .del{grid-row:3;justify-self:start}}
+
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;margin-top:28px}
+.notes p{margin-top:6px}
+@media (max-width:720px){.notes{grid-template-columns:1fr}}
+.story p{max-width:68ch;margin-top:14px}
+footer{padding:28px 0 40px;font-family:var(--ui);font-size:14px;color:var(--muted)}
+
+/* one-page guide: only appears on paper */
+.sheet{display:none}
+@media print{
+  :root:root{color-scheme:light;--bg:#fff;--ink:#16202A;--muted:#46505A;--line:#C3CAD2;--accent:#1A56C4;--accent-soft:#E3ECFB;--heat:#AF3A10;--heat-soft:#FBE6DC;--l0:#D96A22;--l1:#C98A2E;--l2:#A39335;--l3:#4E8B63;--l4:#1D7C8E;--l5:#0E6A87}
+  @page{size:letter;margin:.5in}
+  .skip,.nav,main,footer{display:none!important}
+  body{padding:0;font:9.6pt/1.33 var(--ui);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet{display:block}
+  .sheet h1{font-size:24pt}
+  .sheet h2{font-size:12.5pt;letter-spacing:0;margin:13pt 0 4pt}
+  .sheet .sub{font:9.9pt/1.35 var(--prose);margin-top:3pt;max-width:none}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:8.5pt;font-weight:650;color:var(--muted);padding:0 5pt 3pt 0}
+  td{border-top:.75pt solid var(--line);padding:4pt 6pt 4pt 0;vertical-align:middle}
+  .p-num{font-size:19pt;font-weight:800;line-height:1;color:var(--lc);width:26pt}
+  .p-nm{font-weight:700;width:70pt;font-size:10pt}
+  .p-c{width:52pt;padding:2pt 1pt}
+  .p-c span{display:block;border-radius:2.5pt;padding:5pt 1pt;text-align:center;font-size:8pt;font-weight:600}
+  .p-c .by{background:var(--heat-soft);color:var(--heat)}.p-c .auto{background:var(--accent-soft);color:var(--accent)}.p-c .exc{background:linear-gradient(115deg,var(--heat-soft) 30%,var(--accent-soft) 30%)}
+  th.p-c{text-align:center;padding:0 0 3pt}
+  .p-q td{padding:4pt 6pt 4pt 0}.p-q td:first-child{font-weight:650;width:128pt}
+  .p-q i{font-style:normal;font-weight:700}.p-q span{white-space:nowrap;margin-right:7pt}
+  .p-w td{height:20pt;padding:2pt 6pt 2pt 0}.p-w td:nth-child(1){width:170pt;max-width:170pt;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.p-w td:nth-child(2){width:44pt}
+  .p-foot{margin-top:9pt;display:flex;justify-content:space-between;color:var(--muted);font-size:8.5pt}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Site"><div class="wrap"><a class="brand" href="../">Chase London</a><a class="back" href="../#ideas">Back to ideas</a></div></nav>
+<main class="wrap" id="main" tabindex="-1">
+  <section class="top">
+    <h1>Levels of Automation</h1>
+    <p>A 0–5 scale for data sources. Each level is defined by how much a person still has to do before the data is ready to use.</p>
+    <div class="acts"><a class="btn primary" href="#grade">Grade your sources</a><a class="btn" href="Levels-of-Automation.pdf">One-page guide (PDF)</a></div>
+  </section>
+
+  <section id="scale">
+    <h2>Who does the work at each level</h2>
+    <p class="intro">Every source goes through the same four steps before anyone can use it. Each level up leaves less of that work to a person.</p>
+    <div class="ladder" id="ladder"></div>
+  </section>
+
+  <section id="grade">
+    <h2>Grade your sources</h2>
+    <p class="intro">Answer four questions about one source. The weakest step sets the grade, and it's also the step to work on next.</p>
+    <div class="grader">
+      <div>
+        <label class="name">Source name<input id="srcName" maxlength="60" placeholder="Monthly vendor report" autocomplete="off"></label>
+        <div id="qs"></div>
+      </div>
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+    <div class="list">
+      <div class="list-top"><h3 id="listTitle">Your sources</h3>
+        <div class="list-acts" id="listActs"><button class="btn" id="exBtn">Load an example list</button><button class="btn" id="copyBtn">Copy for Excel</button><button class="btn" id="printBtn">Print with the guide</button><button class="btn" id="clearBtn">Clear list</button></div></div>
+      <div id="rows"></div>
+      <p class="note">Your list is saved in this browser only. Nothing is sent anywhere.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Using it with a team</h2>
+    <div class="notes">
+      <div><h3>Grade the work, not the tool</h3><p>The levels describe what a person still has to do. Tools change, and the scale doesn't have to change with them.</p></div>
+      <div><h3>Be strict about the lowest answer</h3><p>A source with a direct connection and hand-built prep is still a Level 1. One rule means two people grade the same source the same way.</p></div>
+      <div><h3>Let the grade pick the next step</h3><p>Whatever is holding a source at its level is the best place to spend time or budget next.</p></div>
+      <div><h3>Aim for Level 4</h3><p>Level 4 is the practical target for most sources. Level 5 is the goal state, and few sources need to get there.</p></div>
+    </div>
+  </section>
+
+  <section class="story" style="border-bottom:0">
+    <h2>Where it came from</h2>
+    <p>When I started as Senior Data Asset Manager at Trane Technologies, I wanted marketing to have one simple, shared way to talk about its data sources. Self-driving cars already had a 0–5 scale people understood, so I borrowed the idea.</p>
+    <p>I use it on my own work too. When I rebuilt the Dealer ROI dashboard, most of its sources moved from Levels 0 and 1 to Levels 1 and 2, with some at Level 3. <a href="../#p-roi">See that project</a></p>
+  </section>
+</main>
+<footer class="wrap">Created by Chase London. Share it, print it, use it with your own team. <a href="../#contact">Tell me how it goes</a></footer>
+
+<div class="sheet" id="sheet" aria-hidden="true"></div>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---- the scale: name, description, then who does each step ---- */
+const STEPS = ['Get it', 'Load it', 'Prep it', 'Check it'];
+const P = ['by', 'person'], A = ['auto', 'automatic'], D = ['auto', 'direct'], X = ['exc', 'exceptions'];
+const LEVELS = [
+  {n:'Manual', d:'Someone has to ask for the data, then download and clean it by hand.', c:[P,P,P,P]},
+  {n:'Delivered', d:'The source sends files on a schedule to a shared location, but loading and prep are still by hand.', c:[A,P,P,P]},
+  {n:'Scheduled', d:'Files are picked up automatically on a schedule or trigger and run through a saved, repeatable prep flow.', c:[A,A,A,P]},
+  {n:'Connected', d:'A direct API or database connection brings data in on its own in a consistent structure.', c:[D,A,A,P]},
+  {n:'Report-ready', d:'Data lands in the central platform clean and modeled, and automated checks flag anything unusual.', c:[D,A,A,X]},
+  {n:'Autonomous', d:'Near real time, self-validating and fully documented. It can be used with no oversight.', c:[D,A,A,A]},
+];
+/* ---- the questions: [answer, highest level it allows, how to get to this answer] ---- */
+const QS = [
+  {q:'How does the data arrive?', o:[['Someone requests it',0],['Sent to a shared folder',1,'Have the source send it to a shared folder on a schedule'],['Picked up automatically',2,'Pick the files up automatically'],['Direct API or database',5,'Connect directly through an API or database']]},
+  {q:'How is it prepped?', o:[['By hand each time',1],['Saved, repeatable flow',3,'Put the prep in a saved, repeatable flow'],['Arrives ready to use',5,'Land it already cleaned and modeled']]},
+  {q:'How are issues caught?', o:[['Someone reviews it',3],['Automated checks flag them',4,'Add automated checks'],['Self-validating',5,'Make it validate itself, with documentation to match']]},
+  {q:'How fresh is it?', o:[['Whenever someone asks',0],['On a set schedule',4,'Put it on a set schedule'],['Near real time',5,'Refresh it in near real time']]},
+];
+const EXAMPLES = [['Emailed vendor report',[0,0,0,0]],['Partner files on SFTP',[1,0,0,1]],['Dropzone and saved flow',[2,1,0,1]],['Ad platform API',[3,1,0,1]],['Cloud warehouse table',[3,2,1,1]]];
+const grade = a => { const caps = a.map((o, i) => QS[i].o[o][1]), lv = Math.min(...caps);
+  return {lv, caps, next: lv < 5 ? QS.map((q, i) => caps[i] > lv ? null : q.o.find(o => o[1] > lv)[2]).filter(Boolean) : []}; };
+
+$('#ladder').innerHTML = `<div class="rung head"><span>Level</span><span></span><div class="cells">${STEPS.map(s => `<span class="cell">${s}</span>`).join('')}</div></div>` +
+  LEVELS.map((l, i) => `<div class="rung" style="--lc:var(--l${i})"><span class="num">${i}</span><div><h3>${l.n}</h3><p>${l.d}</p></div><div class="cells">${l.c.map(([k, t], j) => `<span class="cell ${k}"><small>${STEPS[j]}</small>${t}</span>`).join('')}</div></div>`).join('');
+
+/* ---- grader ---- */
+let ans = [1,0,0,1], list = [];
+try { const s = JSON.parse(localStorage.getItem('loaSources') || '[]'); if (Array.isArray(s)) list = s.filter(x => x && typeof x.n === 'string' && Array.isArray(x.a) && x.a.length === 4 && x.a.every((o, i) => QS[i].o[o])).slice(0, 100); } catch (e) {}
+const save = () => { try { localStorage.setItem('loaSources', JSON.stringify(list)); } catch (e) {} };
+
+$('#qs').innerHTML = QS.map((q, i) => `<fieldset><legend>${q.q}</legend><div class="opts">${q.o.map((o, j) => `<button type="button" class="opt" data-q="${i}" data-o="${j}">${o[0]}</button>`).join('')}</div></fieldset>`).join('');
+$('#qs').addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b) return; ans[+b.dataset.q] = +b.dataset.o; render(); });
+
+function render(){
+  const g = grade(ans);
+  document.querySelectorAll('.opt').forEach(b => { const i = +b.dataset.q, on = ans[i] === +b.dataset.o; b.setAttribute('aria-pressed', on); b.classList.toggle('limit', on && g.lv < 5 && g.caps[i] === g.lv); });
+  const r = $('#result'); r.style.setProperty('--lc', `var(--l${g.lv})`);
+  r.innerHTML = `<div class="lvl">Level ${g.lv}<span>${LEVELS[g.lv].n}</span></div><p>${LEVELS[g.lv].d}</p>` +
+    (g.lv < 5 ? `<div class="next"><b>To reach Level ${nextLevel(ans)}</b><ul>${g.next.map(t => `<li>${t}</li>`).join('')}</ul></div>` : `<p>This is the goal state. Keep the documentation current and it stays here.</p>`) +
+    `<button class="btn primary" id="addBtn" type="button">Add to your sources</button>`;
+  $('#addBtn').onclick = add;
+}
+// the level a source lands on once its next steps are done
+function nextLevel(a){ const lv = grade(a).lv; return grade(a.map((o, i) => QS[i].o[o][1] > lv ? o : QS[i].o.findIndex(x => x[1] > lv))).lv; }
+function add(){
+  const n = $('#srcName').value.trim() || `Source ${list.length + 1}`;
+  list.push({n, a: ans.slice()}); save(); $('#srcName').value = ''; drawList(); $('#srcName').focus({preventScroll:true});
+}
+$('#srcName').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); add(); } });
+
+const sorted = () => list.map((s, i) => ({...s, i, g: grade(s.a)})).sort((x, y) => x.g.lv - y.g.lv);
+const nextText = s => s.g.lv < 5 ? s.g.next.join('. ') + '.' : 'At the goal state.';
+function drawList(){
+  const has = list.length > 0;
+  $('#listTitle').textContent = has ? `Your sources (${list.length})` : 'Your sources';
+  $('#exBtn').hidden = has; ['#copyBtn', '#printBtn', '#clearBtn'].forEach(x => $(x).hidden = !has);
+  $('#rows').innerHTML = has ? `<div class="rows">${sorted().map(s => `<div class="src" style="--lc:var(--l${s.g.lv})"><b>${esc(s.n)}</b><span class="lv">${s.g.lv} ${LEVELS[s.g.lv].n}</span><span class="to">${nextText(s)}</span><button class="del" data-i="${s.i}" aria-label="Remove ${esc(s.n)}">Remove</button></div>`).join('')}</div>` : `<p class="empty">Nothing here yet. Name a source, answer the four questions and add it. Lowest levels sort to the top, so the list doubles as a to-do order.</p>`;
+  drawSheet();
+}
+$('#rows').addEventListener('click', e => { const b = e.target.closest('.del'); if (!b) return; list.splice(+b.dataset.i, 1); save(); drawList(); });
+$('#exBtn').onclick = () => { list = EXAMPLES.map(([n, a]) => ({n, a: a.slice()})); save(); drawList(); };
+$('#clearBtn').onclick = () => { list = []; save(); drawList(); };
+$('#printBtn').onclick = () => print();
+$('#copyBtn').onclick = async e => { const b = e.currentTarget;
+  // a leading = + - @ would run as a formula once pasted into a spreadsheet
+  const safe = t => t.replace(/[\t\r\n]+/g, ' ').replace(/^([=+\-@])/, "'$1");
+  const t = [['Source','Level','Name','Next step']].concat(sorted().map(s => [safe(s.n), s.g.lv, LEVELS[s.g.lv].n, nextText(s)])).map(r => r.join('\t')).join('\n');
+  try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch (err) { b.textContent = 'Copy blocked by browser'; } setTimeout(() => b.textContent = 'Copy for Excel', 1800); };
+
+/* ---- paper version: the scale, the questions and a worksheet ---- */
+function drawSheet(){
+  const rows = sorted().slice(0, 8), blank = 8 - rows.length;
+  $('#sheet').innerHTML = `<h1>Levels of Automation</h1><p class="sub">A 0–5 scale for data sources. Each level is defined by how much a person still has to do before the data is usable.</p>
+  <h2>The scale</h2><table><tr><th colspan="2">Level</th><th>What it looks like</th>${STEPS.map(s => `<th class="p-c">${s}</th>`).join('')}</tr>${LEVELS.map((l, i) => `<tr style="--lc:var(--l${i})"><td class="p-num">${i}</td><td class="p-nm">${l.n}</td><td>${l.d}</td>${l.c.map(([k, t]) => `<td class="p-c"><span class="${k}">${t}</span></td>`).join('')}</tr>`).join('')}</table>
+  <h2>How to grade a source</h2><p>Answer all four. Each answer shows the highest level it allows, and the lowest one is the grade. That same step is the one to work on next.</p>
+  <table class="p-q" style="margin-top:5pt">${QS.map(q => `<tr><td>${q.q}</td><td>${q.o.map(o => `<span>${o[0]} <i>${o[1]}</i></span>`).join(' ')}</td></tr>`).join('')}</table>
+  <h2>Your sources</h2><table class="p-w"><tr><th>Source</th><th>Level</th><th>Next step</th></tr>${rows.map(s => `<tr><td>${esc(s.n)}</td><td>${s.g.lv}</td><td>${nextText(s)}</td></tr>`).join('')}${'<tr><td></td><td></td><td></td></tr>'.repeat(blank)}</table>
+  ${list.length > 8 ? `<p style="margin-top:4pt">Showing the 8 lowest of ${list.length} sources.</p>` : ''}
+  <div class="p-foot"><span>Level 4 is the practical target for most sources. Level 5 is the goal state.</span><span>Created by Chase London, chasealondon.com/levels</span></div>`;
+}
+$('.skip').onclick = e => { e.preventDefault(); $('#main').focus(); };
+render(); drawList();
+})();
+</script>
+</body>
+</html>

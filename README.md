@@ -1,6 +1,6 @@
 # chasealondon.com
 
-My personal site. The home page is one file, `index.html`, which holds all the content, styles and demos. The BTU calculator (`btu/`) and Pipeline Clicker (`pipeline/`) are their own pages. Fonts are self-hosted in `assets/fonts/`. It is hosted on Cloudflare Pages and redeploys automatically whenever this repo changes.
+My personal site. The home page is one file, `index.html`, which holds all the content, styles and demos. The Levels of Automation guide (`levels/`), BTU calculator (`btu/`) and Pipeline Clicker (`pipeline/`) are their own pages. Fonts are self-hosted in `assets/fonts/`. It is hosted on Cloudflare Pages and redeploys automatically whenever this repo changes.
 
 ## Editing
 
@@ -33,7 +33,8 @@ My personal site. The home page is one file, `index.html`, which holds all the c
 - Every project has its own link: add its id to the address, for example `chasealondon.com/#p-btu`.
 - Change a few things at a time. If something breaks, open the file's **History** on GitHub and restore the previous version.
 - The timelines end at today's date automatically; there is no "now" value to update.
+- The level definitions are in two places: `const LOA` in the home page and `const LEVELS` in `levels/index.html`. The one-page PDF is that page printed with an empty list, so export it again after a change.
 - Printing the home page prints the 60-second version.
-- After changing the headline, regenerate `assets/og.png` (the link-preview image) so it matches. The calculator and game have their own: `og-btu.png` and `og-pipeline.png`.
+- After changing the headline, regenerate `assets/og.png` (the link-preview image) so it matches. The calculator and game have their own: `og-levels.png`, `og-btu.png` and `og-pipeline.png`.
 - To preview before publishing, download `index.html` and open it in your browser.
 

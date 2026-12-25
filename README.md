@@ -23,10 +23,14 @@ My personal site. The home page is one file, `index.html`, which holds all the c
 | Tools timeline | `const TOOLS = {` |
 | Off the clock hobby map | `id="off"` and `OFF THE CLOCK: HOBBY MAP` in the script |
 | Contact details | `id="contact"` |
+| Page shown for wrong addresses | `404.html` |
+| Caching and security headers | `_headers` |
+| Pages listed for search engines | `sitemap.xml` |
 | The 60-second summary | `$('#skimSheet').innerHTML` |
 
 ## Tips
 
+- Every project has its own link: add its id to the address, for example `chasealondon.com/#p-btu`.
 - Change a few things at a time. If something breaks, open the file's **History** on GitHub and restore the previous version.
 - The timelines end at today's date automatically; there is no "now" value to update.
 - After changing the headline, regenerate `assets/og.png` (the link-preview image) so it matches.

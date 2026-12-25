@@ -26,9 +26,9 @@
 @font-face{font-family:"Source Serif 4";src:url(assets/fonts/source-serif-4.woff2) format("woff2");font-weight:200 900;font-display:swap}
 :root{
   --bg:#FFFFFF; --surface:#F5F7F9; --surface-2:#E7EBF0; --ink:#16202A; --muted:#55606B; --line:#D3D9E0;
-  --accent:#1A56C4; --accent-soft:#E3ECFB; --heat:#C9471A; --heat-soft:#FBE6DC;
-  --c-trane:#1A56C4; --c-magenta:#A8416F; --c-ir:#6F7F8A;
-  --good:#2E7D4F; --warn:#B7791F;
+  --accent:#1A56C4; --accent-soft:#E3ECFB; --heat:#AF3A10; --heat-soft:#FBE6DC;
+  --c-trane:#1A56C4; --c-magenta:#A8416F; --c-ir:#5B6A75;
+  --good:#27693F; --warn:#87560C;
   --ui:"Archivo", "Helvetica Neue", Arial, sans-serif;
   --display:var(--ui);
   --body:"Source Serif 4", Georgia, "Times New Roman", serif;
@@ -59,7 +59,7 @@ h3{font-size:20px;font-weight:650}
 p{margin:0}
 a{color:var(--accent)}
 button{font:inherit;color:inherit}
-button,select,input,.btn,.pipe,.hb-game,.nav,.tabs,.demo,.gantt,.tl,.hb,.lvm-board,.loa-scale,.loa-grade,.sot,.card,.chips,.kv,.skill-read,.fin-take,.roi-note,.g-note,.hb-note,.demo-cap,.skim-sheet .sub,.sk-job .top{font-family:var(--ui)}
+button,select,input,.btn,.pipe,.hb-game,.nav,.tabs,.demo,.gantt,.tl,.hb,.lvm-board,.loa-scale,.loa-grade,.sot,.card,.kv,.skill-read,.fin-take,.roi-note,.g-note,.hb-note,.demo-cap,.skim-sheet .sub,.sk-job .top{font-family:var(--ui)}
 .how-card{font-family:var(--body)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .mono{font-family:var(--mono)}
@@ -82,7 +82,14 @@ section:last-of-type{border-bottom:0}
 .sec-head{display:grid;gap:12px;margin-bottom:32px;max-width:720px}
 .sec-head p{color:var(--muted)}
 
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:4px;font-family:var(--ui);font-weight:600}
+.skip:focus{top:10px}
+main:focus{outline:none}
+.nav-links a[aria-current]{color:var(--ink);box-shadow:0 2px 0 var(--accent)}
+.fade-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+
 /* hero */
+.hold{margin-left:auto;border:1px solid var(--line);background:transparent;border-radius:4px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;padding-block:56px 64px}
 .hero h1{font-size:clamp(30px,3.5vw,44px);font-weight:750;letter-spacing:-.022em;line-height:1.06}
 .hero .lede{margin-top:20px;font-size:19px;max-width:56ch}
@@ -96,9 +103,9 @@ section:last-of-type{border-bottom:0}
 .pipe.is-after{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 14%,transparent)}
 .ba{display:inline-flex;border-radius:5px;padding:3px;background:var(--surface-2);border:1px solid var(--line)}
 .ba button{border:0;background:transparent;border-radius:5px;padding:6px 14px;font-family:var(--mono);font-size:13px;font-weight:600;cursor:pointer;color:var(--muted);transition:background .35s,color .35s,transform .35s}
-.ba #modeRaw[aria-pressed="true"]{background:var(--heat);color:#fff;transform:scale(1.06)}
+.ba #modeRaw[aria-pressed="true"]{background:var(--heat);color:var(--bg);transform:scale(1.06)}
 .ba #modeClean[aria-pressed="true"]{background:var(--accent);color:var(--bg);transform:scale(1.06)}
-.ba #lvmB[aria-pressed="true"]{background:var(--heat);color:#fff}
+.ba #lvmB[aria-pressed="true"]{background:var(--heat);color:var(--bg)}
 .ba #lvmA[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
 .pipe-top .label b{font-weight:600}
 .pipe-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
@@ -113,11 +120,6 @@ section:last-of-type{border-bottom:0}
 .case[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
 .case[aria-pressed="true"].timing::after{content:"";position:absolute;left:0;bottom:0;height:2px;background:var(--accent);animation:caseTimer 14s linear forwards}
 @keyframes caseTimer{from{width:0}to{width:100%}}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:30px}
-.stat{background:var(--bg);padding:14px 16px}
-.stat b{display:block;font-family:var(--display);font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
-.stat span{font-size:13px;color:var(--muted)}
-@media (max-width:520px){.stat{padding:12px 10px}.stat b{font-size:22px}}
 @media (max-width:880px){.hero{grid-template-columns:1fr}#pipeCanvas{height:250px}}
 
 /* timeline */
@@ -149,8 +151,6 @@ section:last-of-type{border-bottom:0}
 .role li::marker{color:var(--co)}
 .role-tools{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--ui);font-size:14.5px;color:var(--muted)}
 .role-tools b{color:var(--ink);font-weight:650}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.chip{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:5px;padding:3px 10px;background:var(--surface)}
 @media (max-width:820px){.role ul{columns:1}}
 
 /* how I work */
@@ -163,7 +163,7 @@ section:last-of-type{border-bottom:0}
 @media (max-width:880px){.how-card{grid-template-columns:1fr}}
 
 /* projects */
-.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:24px}
+.tabs{scroll-margin-top:72px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:24px}
 .tab{border:0;background:transparent;padding:10px 14px;cursor:pointer;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .proj{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:start}
@@ -178,6 +178,8 @@ section:last-of-type{border-bottom:0}
 .tabs-break{flex-basis:100%;height:0}
 .tabs-more{align-self:center;font-family:var(--ui);font-size:13px;font-weight:650;color:var(--muted);padding:0 2px 0 14px}
 .tab.minor{font-weight:500;font-size:14.5px}
+.psa .btn{justify-self:start}
+@media (max-width:720px){section,[id],.tabs{scroll-margin-top:104px}.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0}.tab,.tab.minor{white-space:nowrap;font-size:15.5px;padding:12px 12px;margin-bottom:0;flex:none}.tabs-break,.tabs-more{display:none}}
 
 /* ideas */
 .idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
@@ -232,11 +234,6 @@ section:last-of-type{border-bottom:0}
 .wfall{margin-top:14px}
 .wfall svg{width:100%;height:auto;display:block}
 /* call tracking demo */
-.call-bars{display:grid;gap:10px;margin-top:18px}
-.call-row{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}
-.call-track{height:22px;background:var(--surface-2);border-radius:5px;display:flex;overflow:hidden}
-.call-track i{display:block;height:100%;transition:width .3s}
-.call-row span:last-child{font-family:var(--mono);text-align:right}
 @media (max-width:520px){.call-row{grid-template-columns:80px 1fr 56px}}
 /* dealer roi demo */
 .roi-top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
@@ -284,7 +281,8 @@ section:last-of-type{border-bottom:0}
 .loa-lv p{font-size:13px;color:var(--muted);line-height:1.45}
 .loa-lv .who{font-family:var(--mono);font-size:11px;color:var(--ink);background:var(--surface-2);border-radius:6px;padding:4px 6px;margin-top:2px}
 .loa-lv.on{border-color:var(--lc);background:var(--bg)}
-.loa-scale.pick .loa-lv:not(.on){opacity:.45}
+.loa-scale.pick .loa-lv:not(.on){background:transparent;border-top-color:color-mix(in srgb,var(--lc) 45%,transparent)}
+.loa-scale.pick .loa-lv.on{box-shadow:0 0 0 1px var(--lc)}
 .loa-grade{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px}
 .loa-rule{font-size:14px;color:var(--muted);margin-top:6px}
 .loa-ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
@@ -400,7 +398,6 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .tl-role{position:absolute;top:3px;bottom:3px;border-radius:5px;background:color-mix(in srgb,var(--co) 22%,var(--surface));border-left:3px solid var(--co);font-size:10.5px;font-family:var(--mono);color:var(--ink);padding:0 5px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;transition:opacity .2s}
 .tl-axis .tl-track{height:16px}
 .tl-axis .tl-track span{position:absolute;transform:translateX(-50%);font-family:var(--mono);font-size:11px;color:var(--muted)}
-.tl-band{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--accent) 10%,transparent);border-left:1.5px dashed var(--accent);border-right:1.5px dashed var(--accent);pointer-events:none;display:none}
 .tl.focus .tl-row[data-tool] .tl-seg{opacity:.18}
 .tl.focus .tl-row.on .tl-seg{opacity:1}
 .tl.focus .tl-row.on .tl-name{font-weight:700;color:var(--accent)}
@@ -464,7 +461,7 @@ footer{padding-block:28px;font-size:14px;color:var(--muted);font-family:var(--ui
 .skim-sheet{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,4vw,44px);max-width:860px;margin:0 auto}
 .skim-sheet h1{font-size:34px;font-weight:800}
 .skim-sheet .sub{color:var(--muted);margin-top:6px}
-.skim-sheet h4{font-family:var(--mono);font-size:12px;color:var(--muted);margin:28px 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.skim-sheet h2{font-weight:650;font-family:var(--mono);font-size:12px;color:var(--muted);margin:28px 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}
 .sk-job{margin-top:16px}
 .sk-job .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600}
 .sk-job .top span{font-family:var(--mono);font-size:13px;color:var(--muted);font-weight:400}
@@ -475,6 +472,7 @@ footer{padding-block:28px;font-size:14px;color:var(--muted);font-family:var(--ui
 <style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}</style>
 </head>
 <body>
+<a class="skip" href="#explore">Skip to content</a>
 <nav class="nav" aria-label="Site">
   <div class="wrap">
     <a class="brand" href="#top">Chase London</a>
@@ -485,7 +483,7 @@ footer{padding-block:28px;font-size:14px;color:var(--muted);font-family:var(--ui
   </div>
 </nav>
 
-<main id="explore" class="wrap">
+<main id="explore" class="wrap" tabindex="-1">
   <!-- HERO -->
   <section class="hero" id="top">
     <div>
@@ -501,6 +499,7 @@ footer{padding-block:28px;font-size:14px;color:var(--muted);font-family:var(--ui
     <div class="pipe">
       <div class="pipe-top">
         <span class="label">Five before-and-afters</span>
+        <button class="hold" id="pipeHold" type="button">Pause</button>
         <div class="ba" role="group" aria-label="Before or after">
           <button id="modeRaw" aria-pressed="false">before</button>
           <button id="modeClean" aria-pressed="true">after</button>
@@ -516,7 +515,7 @@ footer{padding-block:28px;font-size:14px;color:var(--muted);font-family:var(--ui
   <section id="career">
     <div class="sec-head">
       <h2>Where I've worked</h2>
-      <p>Click any bar to open that role. I started in marketing, moved into analytics, led a team, and came back to Trane to run marketing data for the Americas.</p>
+      <p>Click any bar to open that role. I started in marketing, moved into analytics, owned data strategy on a three-person team, and came back to Trane as marketing's go-to data partner.</p>
     </div>
     <div class="gantt" id="gantt" role="tablist" aria-label="Roles"></div>
     <div class="role" id="roleDetail" role="tabpanel"></div>
@@ -632,7 +631,7 @@ footer{padding-block:28px;font-size:14px;color:var(--muted);font-family:var(--ui
         <div class="where">Trane Technologies, 2024–present</div>
         <div class="psa">
           <div><span class="label">The problem</span><p>Leadership decisions across 6 brands and 4 business units depended on recurring reports that took hands-on steps every cycle: pulling exports, rerunning steps and checking results. As the need for data grew, there was a real opportunity to make them faster, more reliable and easier to scale.</p></div>
-          <div><span class="label">What I did</span><p>I mapped how every input would show up in the output leaders needed, found the manual steps and failure points, and redesigned the process end to end: automated file collection, repeatable prep, scheduled publishing, and automated data checks I keep adding to as new issues appear. I led my team's move to a more stable platform and, as part of Trane's Dataiku Champions group, taught the team and was their go-to contact while they learned. Tools: Dataiku, Power Automate, Python.</p></div>
+          <div><span class="label">What I did</span><p>I mapped how every input would show up in the output leaders needed, found the steps where automation would help most, and redesigned the process end to end: automated file collection, repeatable prep, scheduled publishing, and automated data checks I keep adding to as new issues appear. I led my team's move to a more stable platform and, as part of Trane's Dataiku Champions group, taught the team and was their go-to contact while they learned. Tools: Dataiku, Power Automate, Python.</p></div>
           <div><span class="label">How it turned out</span><p>20+ pipelines I build and maintain now feed 15+ leadership and decision dashboards on schedule. The team gets back dozens of hours a month (about 5 a week for me), and some monthly projects went from days of manual work to hands-off runs.</p></div>
         </div>
       </div>
@@ -806,7 +805,7 @@ footer{padding-block:28px;font-size:14px;color:var(--muted);font-family:var(--ui
       <div class="loa-head">
         <h3>Levels of Automation</h3>
         <p class="idea-sub">A shared scale for "how good is this data source?"</p>
-        <p>When I started my current role, most of marketing didn't have a way to talk about data sources beyond "it works" or "it's a pain." Borrowing from the levels used for self-driving cars, I built a 0–5 scale that grades every source by how much a person still has to do to use it. It gave the team a common language for where each source stands, what the next step is and where to invest.</p>
+        <p>When I started my current role, I wanted marketing to have one simple, shared way to talk about its data sources. Borrowing from the levels used for self-driving cars, I built a 0–5 scale that grades every source by how much a person still has to do to use it. It gave the team a common language for where each source stands, what the next step is and where to invest.</p>
       </div>
       <div class="loa-scale" id="loaScale"></div>
       <div class="loa-grade">
@@ -855,7 +854,7 @@ footer{padding-block:28px;font-size:14px;color:var(--muted);font-family:var(--ui
       </div>
       <div class="hb-grid">
         <div class="hb-card" id="hbView">
-          <svg class="hb-map" id="hbMap" viewBox="0 0 640 480" role="img" aria-label="Map of hobbies from recharge to grow and from solo to social"></svg>
+          <svg class="hb-map" id="hbMap" viewBox="0 0 640 480" role="group" aria-label="Map of hobbies from recharge to grow and from solo to social"></svg>
           <div class="hb-multi" id="hbMulti" hidden></div>
         </div>
         <div class="hb-card hb-detail" id="hbDetail" aria-live="polite"></div>
@@ -870,7 +869,7 @@ footer{padding-block:28px;font-size:14px;color:var(--muted);font-family:var(--ui
     <div class="contact">
       <div>
         <h2>Got a data problem nobody quite owns? I'd like to hear about it.</h2>
-        <p style="margin-top:14px;color:var(--muted);max-width:54ch">I'm looking for data lead and analytics consulting work: being the person a team brings a problem to, who figures out the gap, designs the solution and directs the analysts and engineers who build it. Marketing, supply chain, operations or finance, inside Trane or out.</p>
+        <p style="margin-top:14px;color:var(--muted);max-width:54ch">Teams bring me the question, and I figure out what's needed, design the solution and work with the analysts and developers who help build it. If you're working through something like that, or want to compare notes on anything here, send me a message.</p>
       </div>
       <div class="card">
         <div>
@@ -883,7 +882,7 @@ footer{padding-block:28px;font-size:14px;color:var(--muted);font-family:var(--ui
         </div>
         <div>
           <span class="label">Based in</span>
-          <div>Charlotte, NC area, open to hybrid</div>
+          <div>Charlotte, NC area</div>
         </div>
         <div>
           <span class="label">Resume</span>
@@ -895,9 +894,9 @@ footer{padding-block:28px;font-size:14px;color:var(--muted);font-family:var(--ui
   <footer>Chase London, Charlotte, NC. Every demo on this site runs on sample data.<br>I built this site with help from Claude, an AI model. The projects, the ideas and the opinions are mine.</footer>
 </main>
 
-<div id="skim" class="wrap" hidden>
+<main id="skim" class="wrap" tabindex="-1" hidden>
   <div class="skim-sheet" id="skimSheet"></div>
-</div>
+</main>
 
 <script>
 (() => {
@@ -926,12 +925,12 @@ const roles = [
    div:'Data Delivery & Technical Solutions, Residential HVAC', promo:true,
    sum:"Promoted to senior analyst on a three-person analytics team. I owned the team's data strategy and website metrics and was the main data contact for partners and adjacent teams.",
    bullets:["Designed the dealer locator's ranking score from customer feedback, response speed, Google reviews and dealer level, so the best-fit dealer shows first in each ZIP code.","Led analysis of the move from a pooled call-tracking system to Twilio. The lost calls were almost all bots and non-customers, and average dealer call time doubled from under 30 seconds to about a minute.","Designed the BTU Calculator proof of concept, weighting sizing factors with machine learning on real housing data, with good/better/best options and local cost-to-own. Developers built the website tool from it.","Applied machine learning and third-party data to customer behavior analysis."],
-   tools:['Team leadership','Machine learning','Forecasting','A/B testing','Web analytics','Dashboards']},
+   tools:['Solution design','Machine learning','Forecasting','A/B testing','Web analytics','Dashboards']},
   {id:'t2', co:'Trane Technologies', color:'--c-trane', start:2024, end:2026.75, title:'Senior Data Asset Manager', loc:'Davidson, NC', current:true,
    div:'Marketing Strategy & Operations, Americas',
    sum:"Came back to Trane as marketing's go-to data partner, reporting to the Marketing Strategy & Operations Leader for the Americas. I own how marketing data is combined, stored and kept clean, and I help teams turn their questions into working solutions.",
-   bullets:["Own the Dealer ROI Dashboard and the working relationship with the marketers who run the dealer programs: answer their data questions, scope new needs with them and turn those needs into reporting.", "Redesigned the ROI Dashboard's data structure around one dealer source of truth, so it covers a 3,000+ dealer network year over year. Automated about 90% of the monthly refresh files and set up an automated mailing system that sends independent distributors national comparisons.", "Created a 0–5 Levels of Automation framework, modeled on self-driving car levels, that gives the team a shared, easy-to-communicate way to describe technical maturity and capability.", "Build and maintain 20+ data pipelines across 6 brands and 4 business units, feeding 15+ leadership and decision-making dashboards, with automated data checks to protect data quality.", "Led my team's move from Alteryx to Dataiku as a member of Trane's Dataiku Champions group, teaching the tool and serving as the go-to contact. Helped implement Power Automate → Dataiku pipelines that save the team dozens of hours a month.", "Bring in new external data sources and move reporting built on flat files to TDC tables, improving consistency and timing for end users. Partner with dataset owners across teams to resolve upstream data issues before they reach a dashboard.", "Drive ongoing training and continuous improvement that help marketers self-serve their own data and raise the team's data maturity. Present findings and recommendations to marketing leadership."],
-   tools:['Dataiku','Power Automate','Alteryx','Python','Cloud','Tableau','GA4','Campaign Manager','Google Ads','Meta & LinkedIn Ads','BrightEdge','Dashboards','Training','Team leadership']},
+   bullets:["Own the Dealer ROI Dashboard and the working relationship with the marketers who run the dealer programs: answer their data questions, scope new needs with them and turn those needs into reporting.", "Redesigned the ROI Dashboard's data structure around one dealer source of truth, so it covers a 3,000+ dealer network year over year. Automated about 90% of the monthly refresh files and set up an automated mailing system that sends independent distributors national comparisons.", "Created a 0–5 Levels of Automation framework, modeled on self-driving car levels, that gives the team a shared, easy-to-communicate way to describe technical maturity and capability.", "Build and maintain 20+ data pipelines across 6 brands and 4 business units, feeding 15+ leadership and decision-making dashboards, with automated data checks to protect data quality.", "Led my team's move from Alteryx to Dataiku as a member of Trane's Dataiku Champions group, teaching the tool and serving as the go-to contact. Helped implement Power Automate → Dataiku pipelines that save the team dozens of hours a month.", "Bring in new external data sources and move reporting built on flat files to tables in the company's central data cloud, improving consistency and timing for end users. Partner with dataset owners across teams to resolve upstream data issues before they reach a dashboard.", "Drive ongoing training and continuous improvement that help marketers self-serve their own data and raise the team's data maturity. Present findings and recommendations to marketing leadership."],
+   tools:['Dataiku','Power Automate','Alteryx','Python','Cloud','Tableau','GA4','Campaign Manager','Google Ads','Meta & LinkedIn Ads','BrightEdge','Dashboards','Training','Solution design']},
 ];
 // "now" follows the calendar, so the timelines never go stale
 const _d = new Date(), T0 = 2017, T1 = Math.max(2026.75, _d.getFullYear() + (_d.getMonth() + 1) / 12);
@@ -953,7 +952,7 @@ roles.slice().reverse().forEach(r => {
 const axis = document.createElement('div'); axis.className = 'g-axis';
 axis.innerHTML = '<div></div><div class="g-ticks">' + TICKS.map(y => `<span style="left:${pct(y)}%">${y}</span>`).join('') + `<span style="left:97%">now</span></div>`;
 gantt.appendChild(axis);
-const note = document.createElement('p'); note.className = 'g-note'; note.textContent = 'Magenta Technologies was a Trane venture. It ran like a startup, which let me build fast, lead a team and ship tools before moving back inside Trane in 2024.';
+const note = document.createElement('p'); note.className = 'g-note'; note.textContent = 'Magenta Technologies was a Trane venture. It ran like a startup, with a three-person analytics team and room to build fast, before I moved back inside Trane in 2024.';
 gantt.appendChild(note);
 
 function selectRole(id){
@@ -1149,17 +1148,17 @@ function draw(time){
   ctx.clearRect(0,0,W,H);
   const kind = cur().kind;
   if (kind === 'flow') drawFlow(time, k); else if (kind === 'map') drawMap(time, k); else if (kind === 'levels') drawLevels(time, k); else drawFunnel(time, k);
-  if (!reduce && pipeVisible) requestAnimationFrame(draw); else pipeRunning = false;
+  if (!reduce && pipeVisible && !held) requestAnimationFrame(draw); else pipeRunning = false;
 }
-var pipeVisible = true, pipeRunning = true;
-function pipeWake(){ if (!reduce && pipeVisible && !pipeRunning){ pipeRunning = true; requestAnimationFrame(draw); } }
+var pipeVisible = true, pipeRunning = true, held = false;
+function pipeWake(){ if (!reduce && !held && pipeVisible && !pipeRunning){ pipeRunning = true; requestAnimationFrame(draw); } }
 function refresh(){
   const c = cur();
   caseBox.querySelectorAll('.case').forEach((b, i) => b.setAttribute('aria-pressed', i === ci));
   $('#modeRaw').setAttribute('aria-pressed', mode === 'raw'); $('#modeClean').setAttribute('aria-pressed', mode === 'clean');
   const pp = document.querySelector('.pipe'); pp.classList.toggle('is-before', mode === 'raw'); pp.classList.toggle('is-after', mode === 'clean');
   $('#pipeCap').textContent = c.cap[mode];
-  if (reduce) draw(0);
+  if (reduce || held) draw(performance.now());
 }
 function setCase(i){ ci = i; resetParts(); refresh(); }
 function setMode(m){ mode = m; refresh(); }
@@ -1172,7 +1171,9 @@ function stopAuto(){ auto = false; clearTimeout(timer); caseBox.querySelectorAll
 function startBar(){ caseBox.querySelectorAll('.case').forEach((b, i) => { b.classList.remove('timing'); if (i === ci){ void b.offsetWidth; b.classList.add('timing'); } }); }
 function cycle(){ if (!auto) return; mode = 'raw'; setCase(ci); startBar(); timer = setTimeout(() => { if (!auto) return; setMode('clean'); timer = setTimeout(() => { if (!auto) return; ci = (ci + 1) % CASES.length; cycle(); }, 8000); }, 6000); }
 if (auto) cycle();
-addEventListener('resize', () => { size(); if (reduce) draw(0); });
+$('#pipeHold').hidden = reduce;
+$('#pipeHold').onclick = e => { held = !held; e.currentTarget.textContent = held ? 'Play' : 'Pause'; if (held) stopAuto(); else { stopAuto(); auto = true; cycle(); pipeWake(); } };
+addEventListener('resize', () => { size(); if (reduce || held) draw(performance.now()); });
 
 /* ---------- TABS ---------- */
 const tabs = [...document.querySelectorAll('.tab')];
@@ -1183,6 +1184,21 @@ tabs.forEach(t => t.addEventListener('click', () => {
 tabs.forEach((t, i) => { t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1;
   t.addEventListener('click', () => tabs.forEach(x => x.tabIndex = x === t ? 0 : -1));
   t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; n.click(); n.focus(); }); });
+// each project has its own link, e.g. chasealondon.com/#p-btu
+const tabStrip = $('.tabs');
+tabs.forEach(t => t.addEventListener('click', () => { history.replaceState(null, '', '#' + t.getAttribute('aria-controls')); tabStrip.scrollTo({left: t.offsetLeft - tabStrip.offsetLeft - 24, behavior: reduce ? 'auto' : 'smooth'}); }));
+function openFromHash(){ const t = tabs.find(x => '#' + x.getAttribute('aria-controls') === location.hash); if (!t) return; if ($('#skimBtn').getAttribute('aria-pressed') === 'true') setSkim(false); t.click(); requestAnimationFrame(() => tabStrip.scrollIntoView()); }
+addEventListener('hashchange', openFromHash);
+// fade the edge of a strip while there is more to scroll to
+const navStrip = $('.nav-links');
+[navStrip, tabStrip].forEach(el => { const f = () => el.classList.toggle('fade-r', el.scrollWidth - el.clientWidth - el.scrollLeft > 8); el.addEventListener('scroll', f, {passive: true}); addEventListener('resize', f); f(); document.fonts && document.fonts.ready.then(f); });
+// mark the section being read
+const navA = [...navStrip.querySelectorAll('a')], navSec = navA.map(a => $(a.getAttribute('href')));
+let navOn = -2, navTick = false;
+function markNav(){ navTick = false; let i = -1; if (!$('#explore').hidden){ navSec.forEach((x, k) => { if (x.getBoundingClientRect().top < innerHeight * .4) i = k; }); if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) i = navSec.length - 1; }
+  if (i === navOn) return; navOn = i; navA.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  if (navStrip.scrollWidth > navStrip.clientWidth) navStrip.scrollTo({left: i < 0 ? 0 : navA[i].offsetLeft - navStrip.offsetLeft - 60, behavior: reduce ? 'auto' : 'smooth'}); }
+addEventListener('scroll', () => { if (!navTick){ navTick = true; requestAnimationFrame(markNav); } }, {passive: true});
 
 /* ---------- CHURCH FINANCE DEMO ---------- */
 const ATT = [[2014,125,49],[2015,128,57],[2016,128,63],[2017,128,64],[2018,128,69],[2019,107,65],[2021,49,46],[2022,48,52],[2023,46,58],[2024,38,59],[2025,35,59]];
@@ -1330,7 +1346,7 @@ function loaRender(){
   $('#loaScale').classList.add('pick'); document.querySelectorAll('.loa-lv').forEach(b => b.classList.toggle('on', +b.dataset.i === lv));
   document.querySelectorAll('#loaEx button').forEach(b => b.setAttribute('aria-pressed', LOAEX[+b.dataset.i][1].every((v, k) => v === loaA[k])));
   const col = LOAC[lv];
-  $('#loaResult').innerHTML = `<span class="label">This source grades at</span><div class="big" style="color:${col}">Level ${lv}</div><div class="nm">${LOA[lv].n}</div><p>${LOA[lv].d}</p>` + (lv < 5 ? `<div class="next"><b>Held back by:</b> ${LOAQ[lim].q.replace('?', '').toLowerCase()} (highlighted in orange).<br>${LOAQ[lim].next}</div>` : `<div class="next">This is the goal state. Few sources ever get here, and that's fine. Level 4 is the practical target for most.</div>`);
+  $('#loaResult').innerHTML = `<span class="label">This source grades at</span><div class="big" style="color:color-mix(in srgb,${col} 60%,var(--ink))">Level ${lv}</div><div class="nm">${LOA[lv].n}</div><p>${LOA[lv].d}</p>` + (lv < 5 ? `<div class="next"><b>Held back by:</b> ${LOAQ[lim].q.replace('?', '').toLowerCase()} (highlighted in orange).<br>${LOAQ[lim].next}</div>` : `<div class="next">This is the goal state. Few sources ever get here, and that's fine. Level 4 is the practical target for most.</div>`);
 }
 document.querySelectorAll('#loaQs .opt').forEach(b => b.onclick = () => { loaA[+b.dataset.q] = +b.dataset.o; loaRender(); });
 document.querySelectorAll('#loaEx button').forEach(b => b.onclick = () => { loaA = LOAEX[+b.dataset.i][1].slice(); loaRender(); });
@@ -1577,7 +1593,7 @@ function renderAB(){
 /* ---------- TOOLS TIMELINE ---------- */
 const NOW = T1;
 const TOOLS = {
-  'Skills': [['SQL',[[2021,NOW]]],['Python',[[2024,NOW]]],['APIs & scraping',[[2018,NOW]]],['A/B testing',[[2021,NOW]]],['Forecasting',[[2021,NOW]]],['Machine learning',[[2022,NOW]]],['Team leadership',[[2022,NOW]]]],
+  'Skills': [['SQL',[[2021,NOW]]],['Python',[[2024,NOW]]],['APIs & scraping',[[2018,NOW]]],['A/B testing',[[2021,NOW]]],['Forecasting',[[2021,NOW]]],['Machine learning',[[2022,NOW]]],['Solution design',[[2022,NOW]]]],
   'Data & automation tools': [['Excel',[[2017,NOW]]],['Tableau',[[2018,NOW]]],['Alteryx',[[2018,2025.5]]],['Dataiku',[[2024.75,NOW]]],['Power Automate',[[2024.75,NOW]]],['Google Cloud (GCC)',[[2024,NOW]]]],
   'Marketing platforms': [['Universal Analytics',[[2021,2023.5]]],['GA4',[[2023,NOW]]],['Campaign Manager',[[2024,NOW]]],['Meta & LinkedIn Ads',[[2024,NOW]]],['Google Ads',[[2025,NOW]]],['BrightEdge',[[2025,NOW]]],['Semrush',[[2025,NOW]]],['Salesforce',[[2024,NOW]]]],
 };
@@ -1728,11 +1744,11 @@ $('#copyEmail').onclick = async e => { const b = e.currentTarget; try { await na
 
 /* ---------- SKIM MODE ---------- */
 $('#skimSheet').innerHTML = `<h1>Chase London</h1><p class="sub">Senior Data Asset Manager, Trane Technologies | Charlotte, NC area | chasealondon@gmail.com | <a href="assets/Chase-London-Resume.pdf" download>Download resume (PDF)</a></p>
-  <h4>Summary</h4><p>Data leader who turns messy business problems into working data solutions. Since 2017 at Trane Technologies and a Trane venture, I've found opportunities where better data could move the business forward, designed the solution and led analysts, developers and stakeholders to deliver it. Today I build and maintain 20+ data pipelines for 6 brands and 4 business units, including the dealer ROI dashboard managers use across a network of 3,000+ dealers. Looking for a data lead or analytics consulting role.</p>
-  <h4>Experience</h4>` + roles.slice().reverse().map(r => `<div class="sk-job"><div class="top">${r.title}, ${r.co}<span>${r.start}–${r.current?'present':r.end}</span></div><ul>${r.bullets.slice(0,3).map(b => `<li>${b}</li>`).join('')}</ul></div>`).join('') +
-  `<h4>Skills</h4><p>${Object.values(groups).flat().join(', ')}</p>
-  <h4>Leadership &amp; volunteer</h4><p>Finance Chair at a local church (2024–present): turned accounting exports into a monthly report and a three-chart briefing on attendance, spending and reserve runway, giving leadership a shared picture, and now leading the 2027 overhaul: recoded accounts, a new approval process, program-based budgets and self-serve reporting for staff and volunteers.</p>
-  <h4>Education &amp; training</h4><p>UNC Charlotte: B.S.B.A., Marketing and Organizational Management. Tableau, Alteryx and Dataiku courses; Trane Dataiku Champions group.</p>`;
+  <h2>Summary</h2><p>Data leader who turns messy business problems into working data solutions. Since 2017 at Trane Technologies and a Trane venture, I've found opportunities where better data could move the business forward, designed the solution and led analysts, developers and stakeholders to deliver it. Today I build and maintain 20+ data pipelines for 6 brands and 4 business units, including the dealer ROI dashboard managers use across a network of 3,000+ dealers.</p>
+  <h2>Experience</h2>` + roles.slice().reverse().map(r => `<div class="sk-job"><div class="top">${r.title}, ${r.co}<span>${r.start}–${r.current?'present':r.end}</span></div><ul>${r.bullets.slice(0,3).map(b => `<li>${b}</li>`).join('')}</ul></div>`).join('') +
+  `<h2>Skills</h2><p>${Object.values(groups).flat().join(', ')}</p>
+  <h2>Leadership &amp; volunteer</h2><p>Finance Chair at a local church (2024–present): turned accounting exports into a monthly report and a three-chart briefing on attendance, spending and reserve runway, giving leadership a shared picture, and now leading the 2027 overhaul: recoded accounts, a new approval process, program-based budgets and self-serve reporting for staff and volunteers.</p>
+  <h2>Education &amp; training</h2><p>UNC Charlotte: B.S.B.A., Marketing and Organizational Management. Tableau, Alteryx and Dataiku courses; Trane Dataiku Champions group.</p>`;
 function setSkim(on){ const b = $('#skimBtn'); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Full site' : '60-second version'; $('#explore').hidden = on; $('#skim').hidden = !on; if (!on){ size(); wfDraw(); } }
 $('#skimBtn').onclick = () => { setSkim($('#skimBtn').getAttribute('aria-pressed') !== 'true'); scrollTo(0,0); };
 // nav links and the name always return to the full site, then go to their section
@@ -1742,6 +1758,8 @@ document.querySelectorAll('.nav a[href^="#"]').forEach(a => a.addEventListener('
   const t = document.querySelector(a.getAttribute('href'));
   requestAnimationFrame(() => t ? t.scrollIntoView() : scrollTo(0,0));
 }));
+$('.skip').onclick = e => { e.preventDefault(); const m = $('#skim').hidden ? $('#explore') : $('#skim'); m.focus(); m.scrollIntoView(); };
+if (location.hash){ const go = () => setTimeout(openFromHash, 60); document.readyState === 'complete' ? go() : addEventListener('load', go); }
 })();
 </script>
 </body>

@@ -15,11 +15,11 @@ My personal site. The home page is one file, `index.html`, which holds all the c
 | Colors (light and dark mode) | `:root{` at the top of the `<style>` block |
 | Headline and intro | `class="hero"` |
 | Fonts | `--ui` (Archivo) and `--body` (Source Serif 4) in the same `:root{` block |
-| Career roles, bullets and tools | `const roles = [` (the timeline, detail panel and 60-second view all read from this) |
+| Career roles, bullets and tools | `id="roleDetail"` (one `<article class="job">` per role; the timeline and 60-second view read from these) |
 | How I work rows | `class="how"` |
 | Project write-ups | `id="p-roi"`, `id="p-fin"`, `id="p-auto"`, `id="p-model"`, `id="p-loc"`, `id="p-call"`, `id="p-btu"`, `id="p-ab"` |
 | Hero before-and-after cases | `const CASES = [` |
-| Ideas section (T&F metrics, Levels of Automation) | `id="ideas"` |
+| Ideas section (T&F metrics, Levels of Automation, source owners) | `id="ideas"` |
 | Tools timeline | `const TOOLS = {` |
 | Off the clock hobby map | `id="off"` and `OFF THE CLOCK: HOBBY MAP` in the script |
 | Contact details | `id="contact"` |
@@ -33,6 +33,7 @@ My personal site. The home page is one file, `index.html`, which holds all the c
 - Every project has its own link: add its id to the address, for example `chasealondon.com/#p-btu`.
 - Change a few things at a time. If something breaks, open the file's **History** on GitHub and restore the previous version.
 - The timelines end at today's date automatically; there is no "now" value to update.
-- After changing the headline, regenerate `assets/og.png` (the link-preview image) so it matches.
+- Printing the home page prints the 60-second version.
+- After changing the headline, regenerate `assets/og.png` (the link-preview image) so it matches. The calculator and game have their own: `og-btu.png` and `og-pipeline.png`.
 - To preview before publishing, download `index.html` and open it in your browser.
 

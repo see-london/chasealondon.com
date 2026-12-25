@@ -1,6 +1,6 @@
-# Baylor's Games
+# Kids' Games
 
-A learning game for a 4-year-old, built as a single self-contained `index.html` (no installs, no build step). Every prompt is read aloud, so no reading is needed.
+A learning game for young kids, built as a single self-contained `index.html` (no installs, no build step). Every prompt is read aloud, so no reading is needed.
 
 ## Games
 - **Numbers** — monster-truck missions: jump the gap, stop the runaway truck, boost (counting, "one more", addition)

@@ -8,14 +8,16 @@
 <meta property="og:title" content="Pipeline Clicker">
 <meta property="og:description" content="Start by dragging files by hand. Automate your way to a fully autonomous data pipeline.">
 <meta property="og:url" content="https://chasealondon.com/pipeline/">
-<meta property="og:image" content="https://chasealondon.com/assets/og.png">
+<meta property="og:image" content="https://chasealondon.com/assets/og-pipeline.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chasealondon.com/pipeline/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231A56C4'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3ECL%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Archivo";src:url(../assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}</style>
 <style>
+@font-face{font-family:"Source Serif 4";src:url(../assets/fonts/source-serif-4.woff2) format("woff2");font-weight:200 900;font-display:swap}
 :root{
+  --prose:"Source Serif 4",Georgia,serif;
   --bg:#FFFFFF; --surface:#F5F7F9; --surface-2:#E7EBF0; --ink:#16202A; --muted:#55606B; --line:#D3D9E0;
   --accent:#1A56C4; --accent-soft:#E3ECFB; --heat:#AF3A10; --heat-soft:#FBE6DC; --good:#27693F;
   --l0:#C9471A; --l1:#C98A2E; --l2:#A39335; --l3:#4E8B63; --l4:#1D7C8E; --l5:#1A56C4;
@@ -47,17 +49,17 @@ p{margin:0}
 a{color:var(--accent)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.label{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.label{font-size:12px;font-weight:650;color:var(--muted)}
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-inline:-18px;padding:10px 18px}
 .nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .brand{font-family:var(--display);font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
 .nav a.back{font-family:var(--mono);font-size:12px;color:var(--muted);text-decoration:none}
 header{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding:26px 0 18px}
-header h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;letter-spacing:-.02em;margin-top:6px}
-header p{color:var(--muted);max-width:60ch;margin-top:8px}
+header h1{font-size:clamp(30px,3.5vw,44px);font-weight:750;letter-spacing:-.022em}
+header p{color:var(--muted);max-width:64ch;margin-top:12px;font-family:var(--prose);font-size:18px}
 
 /* scoreboard */
-.board{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.board{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px}
 .credits b{display:block;font-family:var(--display);font-weight:800;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
 .credits span{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .loa{display:grid;gap:6px}
@@ -81,19 +83,19 @@ header p{color:var(--muted);max-width:60ch;margin-top:8px}
 
 /* pipeline */
 .line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px;position:relative}
-.stage{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;align-content:start;position:relative;transition:border-color .3s,box-shadow .3s}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:10px;align-content:start;position:relative;transition:border-color .3s,box-shadow .3s}
 .stage.bneck{border-color:var(--heat);box-shadow:0 0 0 3px color-mix(in srgb,var(--heat) 18%,transparent)}
 .stage-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .stage h2{font-size:19px;font-weight:800;display:flex;align-items:center;gap:7px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--dc);flex:none}
 .stage .count{font-family:var(--display);font-weight:800;font-size:26px;font-variant-numeric:tabular-nums}
 .stage .rate{font-family:var(--mono);font-size:12px;color:var(--muted);min-height:1.5em}
-.tag{font-family:var(--mono);font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--heat);color:var(--bg)}
+.tag{font-family:var(--mono);font-size:10.5px;font-weight:700;border-radius:5px;padding:2px 8px;background:var(--heat);color:var(--bg)}
 .tag.auto{background:var(--accent-soft);color:var(--accent)}
-.files{height:58px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px;overflow:hidden;padding:6px;border-radius:8px;background:var(--surface-2)}
+.files{height:58px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px;overflow:hidden;padding:6px;border-radius:5px;background:var(--surface-2)}
 .file{width:16px;height:20px;border-radius:3px 7px 3px 3px;background:var(--surface);border:1.5px solid var(--fc,var(--muted));position:relative}
 .file::after{content:"";position:absolute;left:3px;right:3px;top:6px;height:1.5px;background:var(--fc,var(--muted));box-shadow:0 4px 0 var(--fc,var(--muted))}
-.act{border:0;border-radius:10px;padding:14px 12px;font-weight:700;font-size:15px;cursor:pointer;background:var(--ink);color:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:8px;transition:transform .08s}
+.act{border:0;border-radius:4px;padding:14px 12px;font-weight:700;font-size:15px;cursor:pointer;background:var(--ink);color:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:8px;transition:transform .08s}
 .act:active{transform:scale(.97)}
 .act:disabled{opacity:.4;cursor:default}
 .act kbd{font-family:var(--mono);font-size:11px;opacity:.7;border:1px solid currentColor;border-radius:4px;padding:0 5px}
@@ -104,20 +106,20 @@ header p{color:var(--muted);max-width:60ch;margin-top:8px}
 .pop.neu{color:var(--accent)}
 @keyframes pop{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-34px)}}
 .bad{font-family:var(--mono);font-size:12px;color:var(--heat)}
-.boost{margin-top:12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:1px dashed var(--heat);border-radius:12px;padding:10px 14px;background:var(--heat-soft)}
+.boost{margin-top:12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:1px dashed var(--heat);border-radius:6px;padding:10px 14px;background:var(--heat-soft)}
 .boost p{font-size:13.5px;color:var(--ink);flex:1;min-width:220px}
-.boost-btn{border:0;border-radius:999px;padding:9px 16px;font-weight:700;background:var(--heat);color:var(--bg);cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
+.boost-btn{border:0;border-radius:5px;padding:9px 16px;font-weight:700;background:var(--heat);color:var(--bg);cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
 .boost-btn:disabled{opacity:.85;cursor:default}
 .boost.on{border-style:solid;animation:boostGlow 1s ease-in-out infinite alternate}
 @keyframes boostGlow{to{box-shadow:0 0 0 4px color-mix(in srgb,var(--heat) 25%,transparent)}}
-.pause{margin-top:14px;background:var(--accent-soft);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:14px}
+.pause{margin-top:14px;background:var(--accent-soft);color:var(--ink);border-radius:4px;padding:10px 14px;font-size:14px}
 @media (max-width:760px){.line{gap:6px}.stage{padding:10px;gap:6px}.stage h2{font-size:15px}.stage .count{font-size:20px}.stage .label,.stage .rate,.act kbd,.tag{display:none}.files{height:34px;padding:4px;gap:3px}.file{width:10px;height:13px}.file::after{top:4px;box-shadow:0 3px 0 var(--fc,var(--muted))}.act{padding:12px 8px;font-size:13px;justify-content:center;text-align:center}.bad{font-size:10.5px}.arrow{display:none}}
 
 /* shop */
 .lower{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start;padding-bottom:40px}
-.shop{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
+.shop{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:8px}
 .shop-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.up{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-left:4px solid var(--lc);border-radius:10px;padding:10px 12px;background:var(--surface);cursor:pointer;text-align:left;width:100%}
+.up{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-left:4px solid var(--lc);border-radius:4px;padding:10px 12px;background:var(--surface);cursor:pointer;text-align:left;width:100%}
 .up:hover:not(:disabled){background:var(--surface-2)}
 .up:disabled{cursor:default}
 .up.cant{background:transparent}
@@ -138,45 +140,44 @@ header p{color:var(--muted);max-width:60ch;margin-top:8px}
 .up .cost{font-family:var(--mono);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .up.owned .cost{color:var(--good)}
 .side{display:grid;gap:14px;position:sticky;top:64px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:8px}
 .log{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px;min-height:120px}
 .log li{border-left:2px solid var(--line);padding-left:8px;color:var(--muted)}
 .log li:first-child{border-left-color:var(--accent);color:var(--ink)}
-.how{font-size:13.5px;color:var(--muted);display:grid;gap:6px}
+.how{font-family:var(--prose);font-size:15px;color:var(--muted);display:grid;gap:6px}
 .how b{color:var(--ink)}
 .reset{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.btn-s{border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
+.btn-s{border:1px solid var(--line);background:var(--surface-2);border-radius:5px;padding:6px 10px;font-size:13px;cursor:pointer}
 .btn-s.warn{border-color:var(--heat);color:var(--heat)}
 @media (max-width:400px){.up{grid-template-columns:auto minmax(0,1fr);gap:8px}.up>:nth-child(3){grid-column:2}.stage{padding:8px 6px;grid-template-columns:minmax(0,1fr)}.stage h2{font-size:12.5px;gap:4px}.dot{width:7px;height:7px}.act{padding-inline:4px;font-size:13px;min-width:0}}
 @media (max-width:860px){.lower{grid-template-columns:minmax(0,1fr)}.side{position:static}}
 
 /* win */
 .win{position:fixed;inset:0;z-index:30;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px}
-.win-card{max-width:520px;width:100%;background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--l5);border-radius:16px;padding:24px;display:grid;gap:12px;box-shadow:0 20px 60px rgb(0 0 0/.2)}
+.win-card{max-width:520px;width:100%;background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--l5);border-radius:6px;padding:24px;display:grid;gap:12px;box-shadow:0 20px 60px rgb(0 0 0/.2)}
 .win-card h2{font-size:30px;font-weight:800}
 .win-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.win-stats div{background:var(--surface-2);border-radius:10px;padding:10px}
+.win-stats div{background:var(--surface-2);border-radius:4px;padding:10px}
 .win-stats b{display:block;font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums}
 .win-card .row{display:flex;gap:8px;flex-wrap:wrap}
-.win-card a.primary{background:var(--accent);color:var(--bg);text-decoration:none;border-radius:8px;padding:9px 14px;font-weight:700}
+.win-card a.primary{background:var(--accent);color:var(--bg);text-decoration:none;border-radius:5px;padding:9px 14px;font-weight:700}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<nav class="nav"><div class="wrap"><a class="brand" href="../">Chase London</a><a class="back" href="../#off">← back to the site</a></div></nav>
+<nav class="nav"><div class="wrap"><a class="brand" href="../">Chase London</a><a class="back" href="../#off">Back to the site</a></div></nav>
 <main class="wrap">
   <header>
     <div>
-      <span class="label">An incremental game about my day job</span>
       <h1>Pipeline Clicker</h1>
-      <p>Every report starts the same way: someone drags a file, cleans it and uploads it. Do it by hand, earn data credits, and buy tools that automate each step until the whole pipeline runs itself at Level 5.</p>
+      <p>A small game about my day job. Every report starts the same way: someone drags a file, cleans it and uploads it. Do it by hand, earn data credits, and buy tools that automate each step until the whole pipeline runs itself at Level 5.</p>
     </div>
   </header>
 
   <section class="board" aria-live="polite">
     <div class="credits"><b id="credits">0</b><span>data credits</span></div>
     <div class="loa">
-      <div class="loa-now">Level of Automation: <b id="loaNum">0</b> · <span id="loaName">Manual</span></div>
+      <div class="loa-now">Level of Automation: <b id="loaNum">0</b>, <span id="loaName">Manual</span></div>
       <div class="loa-track" id="loaTrack"></div>
       <div class="loa-names" id="loaNames"></div>
     </div>
@@ -235,7 +236,7 @@ header p{color:var(--muted);max-width:60ch;margin-top:8px}
         <p><b>Every stage has to keep up.</b> Files only earn credits once they reach the dashboard, so the slowest stage sets your pace. It's marked in orange.</p>
         <p><b>Unchecked data costs you.</b> Until you buy automated checks, 1 in 5 files ships with bad rows and earns nothing.</p>
         <p><b>Every purchase has a price.</b> Skills are cheap training. Tools are licenses, and the cloud warehouse costs about 10× the rest. Watch the ROI: value delivered divided by money spent.</p>
-        <p><b>Levels follow my real framework.</b> The meter uses the <a href="../#p-auto">Levels of Automation</a> I built for marketing's data sources.</p>
+        <p><b>Levels follow my real framework.</b> The meter uses the <a href="../#loa">Levels of Automation</a> I built for marketing's data sources.</p>
         <div class="reset"><button class="btn-s" id="resetBtn">Start over</button><span id="resetConfirm" hidden><button class="btn-s warn" id="resetYes">Yes, reset progress</button> <button class="btn-s" id="resetNo">Keep playing</button></span></div>
       </div>
     </aside>
@@ -244,7 +245,7 @@ header p{color:var(--muted);max-width:60ch;margin-top:8px}
 
 <div class="win" id="win" hidden>
   <div class="win-card" role="dialog" aria-labelledby="winTitle">
-    <span class="label">Level 5 · Autonomous</span>
+    <span class="label">Level 5, Autonomous</span>
     <h2 id="winTitle">The pipeline runs itself.</h2>
     <p>You went from dragging files one at a time to a pipeline that fetches, cleans, checks and ships data with no one touching it. That's the job I do: find the manual steps, automate them, fix the bottleneck, and repeat.</p>
     <div class="win-stats"><div><span class="label">Time</span><b id="wTime">0:00</b></div><div><span class="label">Clicks</span><b id="wClicks">0</b></div><div><span class="label">Files shipped</span><b id="wFiles">0</b></div></div>
@@ -336,8 +337,8 @@ function buildShop(){
       <span style="text-align:right"><span class="cost" style="display:block">${own ? 'owned' : fmt(u.cost) + ' cr'}</span><span class="usd">${usd(u.usd)} ${u.kind === 'skill' ? 'training' : 'license'}</span></span></button>`;
   };
   const byCost = (a, b) => a.cost - b.cost;
-  $('#shop').innerHTML = `<div class="shop-sec"><span>Skills · training</span><span>cheap to learn</span></div>` + UP.filter(u => u.kind === 'skill').sort(byCost).map(card).join('') +
-    `<div class="shop-sec"><span>Tools · licenses</span><span>bigger budget</span></div>` + UP.filter(u => u.kind === 'tool').sort(byCost).map(card).join('');
+  $('#shop').innerHTML = `<div class="shop-sec"><span>Skills (training)</span><span>cheap to learn</span></div>` + UP.filter(u => u.kind === 'skill').sort(byCost).map(card).join('') +
+    `<div class="shop-sec"><span>Tools (licenses)</span><span>bigger budget</span></div>` + UP.filter(u => u.kind === 'tool').sort(byCost).map(card).join('');
   document.querySelectorAll('.up').forEach(b => b.onclick = () => buy(UP.find(u => u.id === b.dataset.id)));
 }
 
